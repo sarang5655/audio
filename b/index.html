@@ -1,0 +1,119 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>함께 배우는 한국어 2 음원 듣기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday
+   IDEA the textbook itself, opened at the track you just scanned
+   PICTURE the lesson's own scene from the book, full width of the player
+   COLOUR book green, orange track badge, warm yellow for the chosen row
+   TYPE Jua + Noto Sans KR/TC
+   LAYOUT laptop: player left, track list right; phone: player first, list under */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10201d);--ink:light-dark(#26302f,#e9f2ef);--sub:light-dark(#566361,#a9bdb8);--g:light-dark(#14776b,#4fb8a6);--gf:#14776b;--or:#c94f27;--pick:light-dark(#fff1cf,#3d3517);--line:light-dark(#d7e3e1,#2c433e);--soft:light-dark(#e3f1ee,#1a332e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+[lang]{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1180px;margin:auto;padding-block:16px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:400 22px/1.2 Jua,"Noto Sans KR",sans-serif;color:var(--g);margin:0 0 12px}
+.two{display:grid;gap:24px}
+.now img{display:block;width:100%;border-radius:18px;background:var(--soft);aspect-ratio:900/390;object-fit:cover}
+.les{display:flex;gap:12px;align-items:center;margin:14px 0 10px}
+.les b{font:400 28px/1 Jua,sans-serif;background:var(--gf);color:#fff;border-radius:12px;padding:10px 13px}
+.les h2{font:400 24px/1.2 Jua,"Noto Sans KR",sans-serif;margin:0}
+.les p,.tt p{margin:0;color:var(--sub);font-size:14px}
+.tt{display:flex;gap:12px;align-items:center}
+.no{background:var(--or);color:#fff;font-weight:700;border-radius:20px;padding:3px 12px;white-space:nowrap}
+.tt strong{font-size:19px;line-height:1.3}
+input[type=range]{width:100%;height:32px;accent-color:var(--g);margin:8px 0 0}
+.tm{display:flex;justify-content:space-between;color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
+.ctl{display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;gap:8px;align-items:center;margin:6px 0 14px}
+button{font:inherit;color:inherit;background:none;border:2px solid var(--line);border-radius:14px;min-height:48px;cursor:pointer}
+button:hover{border-color:var(--g)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.ctl svg{width:26px;height:26px;display:block;margin:auto;fill:currentColor}
+#pl{height:84px;border-radius:50%;background:var(--or);border-color:var(--or);color:#fff}
+#pl svg{width:38px;height:38px}
+.sp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sp button,.ls button{font-size:15px}
+[aria-pressed=true]{background:var(--gf);border-color:var(--gf);color:#fff}
+#msg{min-height:24px;margin:10px 0 0;font-size:14px;color:var(--sub)}
+.ls{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:16px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ol a{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-height:48px}
+ol a:hover{background:var(--soft)}
+ol a[aria-current]{background:var(--pick)}
+ol a b{color:var(--or);font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) ol a b{color:#ff9a6e}}
+:root[data-theme=dark] ol a b{color:#ff9a6e}
+ol small{color:var(--sub);font-size:13.5px;margin-left:8px}
+@media(min-width:860px){.two{grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}.now{position:sticky;top:16px}}
+</style>
+<main>
+<h1>함께 배우는 한국어 2</h1>
+<div class="two">
+<section class="now" aria-label="재생">
+<img id="im" alt="">
+<div class="les"><b id="ln"></b><div><h2 id="lk"></h2><p id="lz" lang="zh-TW"></p></div></div>
+<div class="tt"><span class="no" id="tn"></span><div><strong id="tk"></strong><p id="tz" lang="zh-TW"></p></div></div>
+<input type="range" id="sk" min="0" max="1000" value="0" aria-label="재생 위치 播放位置">
+<div class="tm"><span id="t0">0:00</span><span id="t1">0:00</span></div>
+<div class="ctl">
+<button id="pv" aria-label="앞 음원 上一段"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+<button id="bk" aria-label="5초 뒤로 倒退5秒">-5</button>
+<button id="pl" aria-label="재생 播放"><svg viewBox="0 0 24 24"><path id="pi" d="M7 4v16l13-8z"/></svg></button>
+<button id="fw" aria-label="5초 앞으로 快轉5秒">+5</button>
+<button id="nx" aria-label="다음 음원 下一段"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button>
+</div>
+<div class="sp" id="sp" role="group" aria-label="빠르기 播放速度"></div>
+<p id="msg" role="status"></p>
+</section>
+<section aria-label="음원 목록">
+<div class="ls" id="ls" role="group" aria-label="과 課"></div>
+<ol id="ol"></ol>
+</section>
+</div>
+<audio id="au" preload="metadata"></audio>
+</main>
+<script>
+{
+const U=[{"n":1,"ko":"지우 씨 졸업식에 가서 사진을 찍어요","zh":"去智友的畢業典禮拍照","im":"g/01.jpg","t":[["단어: 선물","0101.mp3"],["듣기: 선물","0102.mp3"],["표현: 이나/나, -거나","0103.mp3"],["듣기: 이나/나, -거나","0104.mp3"],["단어: 축하할 일","0105.mp3"],["듣기: 축하할 일","0106.mp3"],["표현: -아서/어서 (순서)","0107.mp3"],["듣기: -아서/어서 (순서)","0108.mp3"],["회화","0109.mp3"],["회화 따라 하기","0110.mp3"],["듣고 말해요","0111.mp3"],["발음","0112.mp3"]]},{"n":2,"ko":"선생님, 그동안 잘 지내셨습니까?","zh":"老師，您這段時間過得好嗎？","im":"g/02.jpg","t":[["단어: 안부","0201.mp3"],["듣기: 안부","0202.mp3"],["표현: -습니다/-ㅂ니다","0203.mp3"],["듣기: -습니다/-ㅂ니다","0204.mp3"],["단어: 근황","0205.mp3"],["듣기: 근황","0206.mp3"],["표현: -고 (순서)","0207.mp3"],["듣기: -고 (순서)","0208.mp3"],["듣기: 1권과 비교","0209.mp3"],["회화","0210.mp3"],["회화 따라 하기","0211.mp3"],["듣고 말해요","0212.mp3"],["발음","0213.mp3"]]}];
+const $=i=>document.getElementById(i),au=$('au'),p2=x=>String(x).padStart(2,'0');
+const Z={'단어':'單字','듣기':'聽力練習','표현':'句型','회화':'會話','회화 따라 하기':'會話慢速跟讀','듣고 말해요':'聽力','발음':'發音'};
+const zh=t=>Z[t]||Z[t.split(':')[0]]||'';
+const ICON={play:'M7 4v16l13-8z',pause:'M6 4h4.500v16H6zM13.500 4H18v16h-4.500z'};
+let n=1,k=1,rate=1;
+const mm=s=>isFinite(s)?Math.floor(s/60)+':'+p2(Math.floor(s%60)):'0:00';
+const SP=[[.6,'아주 느리게','很慢'],[.8,'느리게','慢'],[1,'보통','正常'],[1.2,'빠르게','快']];
+$('sp').innerHTML=SP.map(([r,a,b])=>`<button data-r="${r}" aria-pressed="${r===1}">${a}<br><small lang="zh-TW">${b}</small></button>`).join('');
+$('ls').innerHTML=U.map(u=>`<button data-n="${u.n}" aria-label="${u.n}과">${u.n}</button>`).join('');
+const show=(a,b)=>{
+  const u=U.find(x=>x.n===a)||U[0];n=u.n;k=Math.min(Math.max(b,1),u.t.length);
+  const [title,src]=u.t[k-1];
+  $('im').src=u.im;$('ln').textContent=u.n;$('lk').textContent=u.ko;$('lz').textContent=u.zh;
+  $('tn').textContent='♪ '+p2(n)+'-'+p2(k);$('tk').textContent=title;$('tz').textContent=zh(title);$('msg').textContent='';
+  au.src=src;au.playbackRate=rate;$('sk').value=0;$('t0').textContent=$('t1').textContent='0:00';
+  $('ol').innerHTML=u.t.map(([t],i)=>`<li><a href="#t${p2(n)}${p2(i+1)}"${i+1===k?' aria-current="true"':''}><b>${p2(n)}-${p2(i+1)}</b><span>${t}<small lang="zh-TW">${zh(t)}</small></span></a></li>`).join('');
+  for(const b of $('ls').children)b.setAttribute('aria-pressed',+b.dataset.n===n);
+};
+const play=()=>au.play().catch(()=>{$('msg').innerHTML='재생 단추를 한 번 더 눌러 주세요. <span lang="zh-TW">請再按一次播放鍵。</span>'});
+const go=(a,b,run)=>{show(a,b);try{history.replaceState(null,'','#t'+p2(n)+p2(k))}catch(e){}if(run)play()};
+const step=d=>{const i=U.findIndex(x=>x.n===n);if(k+d>=1&&k+d<=U[i].t.length)go(n,k+d,true);else if(U[i+d])go(U[i+d].n,d>0?1:U[i+d].t.length,true)};
+const route=()=>{const m=/^#t(\d\d)(\d\d)$/.exec(location.hash);show(m?+m[1]:1,m?+m[2]:1)};
+addEventListener('hashchange',route);
+$('ol').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(n,+a.hash.slice(4),true)};
+$('ls').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.n,1,false)};
+$('sp').onclick=e=>{const b=e.target.closest('button');if(!b)return;rate=+b.dataset.r;au.playbackRate=rate;for(const x of $('sp').children)x.setAttribute('aria-pressed',x===b)};
+$('pl').onclick=()=>au.paused?play():au.pause();
+$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+$('bk').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-5)};
+$('fw').onclick=()=>{if(au.duration)au.currentTime=Math.min(au.duration,au.currentTime+5)};
+$('sk').oninput=()=>{if(au.duration)au.currentTime=$('sk').value/1000*au.duration};
+au.onplay=()=>{au.playbackRate=rate;$('pi').setAttribute('d',ICON.pause);$('pl').setAttribute('aria-label','멈춤 暫停')};
+au.onpause=()=>{$('pi').setAttribute('d',ICON.play);$('pl').setAttribute('aria-label','재생 播放')};
+au.ontimeupdate=au.onloadedmetadata=()=>{$('t0').textContent=mm(au.currentTime);$('t1').textContent=mm(au.duration);if(au.duration)$('sk').value=au.currentTime/au.duration*1000};
+au.onerror=()=>{$('msg').innerHTML='음원을 불러오지 못했어요. 인터넷을 확인해 주세요. <span lang="zh-TW">無法載入音檔，請檢查網路。</span>'};
+route();
+}
+</script>
+</html>
